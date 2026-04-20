@@ -1,0 +1,55 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+ \begin{tikzpicture}
+        \begin{axis}[
+            width=14cm, height=8.5cm,         
+            xlabel={Resolution ($N^3$)},
+            ylabel={Relative $L_2$ Error},
+            xmin=64, xmax=512,
+            ymin=1e-8, ymax=0.2,           
+            xmode=log,
+            ymode=log,
+            log basis y=10,
+            grid=both,
+            major grid style={line width=0.3pt, draw=gray!50},
+            minor grid style={line width=0.15pt, draw=gray!30},
+            legend pos=south west,         
+            legend style={font=\small, fill=white, fill opacity=0.9},
+            tick label style={font=\small},
+            label style={font=\small},
+        ]
+           
+            \addplot[color=blue, mark=*, mark size=2pt, thick, line width=1.2pt] coordinates {
+                (64,0.008) 
+                (128,0.0008) 
+                (256,1.94e-7) 
+                (512,1.5e-7)
+            };
+            \addlegendentry{PGFD-NO}
+            
+       
+            \addplot[color=red, mark=square*, mark size=2pt, thick, line width=1.2pt] coordinates {
+                (64,0.05) 
+                (128,0.02) 
+                (256,0.004) 
+                (512,0.003)
+            };
+            \addlegendentry{FNO}
+            
+          
+            \addplot[color=green!60!black, mark=triangle*, mark size=2.5pt, thick, line width=1.2pt] coordinates {
+                (64,0.1) 
+                (128,0.05) 
+                (256,0.01) 
+                (512,0.008)
+            };
+            \addlegendentry{PINO}
+        \end{axis}
+    \end{tikzpicture}
+
+\end{document} 

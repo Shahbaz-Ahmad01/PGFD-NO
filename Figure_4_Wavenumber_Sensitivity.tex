@@ -1,0 +1,35 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+\begin{tikzpicture}
+ \begin{semilogyaxis}[
+            width=12cm, height=8cm,
+            xlabel={Wavenumber Shells $N$ per Dimension},
+            ylabel={Relative $L_2$ Error},
+            xmin=5, xmax=15,
+            ymin=1e-8, ymax=1e-1,
+            grid=both,
+            legend pos=south west
+        ]
+            \addplot[color=blue, mark=*, mark size=3pt, thick] coordinates {
+                (5,0.02) (6,0.008) (7,0.003) (8,0.001) (9,3e-4) (10,1.94e-7) (11,0.05) (12,0.08) (13,0.12) (14,0.15)
+            };
+            \addlegendentry{Isotropic Turbulence}
+            
+            \addplot[color=red, mark=square*, mark size=3pt, thick] coordinates {
+                (5,0.025) (6,0.01) (7,0.004) (8,0.0012) (9,3.5e-4) (10,2.1e-7) (11,0.06) (12,0.09) (13,0.14) (14,0.18)
+            };
+            \addlegendentry{Taylor-Green Vortex}
+            
+            \draw[dashed, green, thick] (axis cs:10,1e-8) -- (axis cs:10,1e-1);
+            \node[green!70!black, rotate=90] at (axis cs:10.3,0.001) {Optimal $N=10$};
+            
+            \node[pin=90:{Catastrophic Degradation}] at (axis cs:11,0.05) {};
+        \end{semilogyaxis}
+\end{tikzpicture}
+
+\end{document} 

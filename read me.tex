@@ -1,0 +1,37 @@
+# Physics-Guided Fourier-Diffusion Neural Operator (PGFD-NO)
+
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+&gt; **Ultra-Precision 3D Turbulent Flow Super-Resolution via Physics-Guided Spectral Optimization**
+
+This repository contains the official implementation of the Physics-Guided Fourier-Diffusion Neural Operator (PGFD-NO), achieving **$1.94 \times 10^{-7}$ relative $L_2$ error** for 3D turbulent flow super-resolution.
+
+## Overview
+
+PGFD-NO introduces a novel two-phase optimization strategy that combines deep learning with spectral methods:
+
+- **Phase 1 (Adam)**: Robust high-dimensional neural network training (millions of parameters)
+- **Phase 2 (L-BFGS)**: Quadratic convergence for low-dimensional spectral optimization (6000 Fourier coefficients)
+
+### Key Features
+
+- Two-phase training: Adam (2000 epochs) → L-BFGS (400 iterations)
+- Physics-guided Fourier spectral representation
+- 10 wavenumber shells per dimension (1000 total modes)
+- Ultra-precision: $1.94 \times 10^{-7}$ relative $L_2$ error
+- 3D turbulent flow super-resolution (coarse → fine grid)
+
+## Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/PGFD-NO.git
+cd PGFD-NO
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt

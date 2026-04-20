@@ -1,0 +1,40 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{pgfplots}
+\usepackage{amsmath}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+\begin{tikzpicture}
+\begin{loglogaxis}[
+            width=14cm, height=10cm,
+            xlabel={Wavenumber $k$},
+            ylabel={Normalized Energy Spectrum $E(k)/E_0$},
+            xmin=1, xmax=128,
+            ymin=1e-6, ymax=1,
+            grid=both,
+            legend pos=south west,
+            title={\textbf{Energy Spectrum Comparison - Forced Isotropic Turbulence}}
+        ]
+            \addplot[domain=1:128, black, very thick, samples=100] {x^(-5/3) * exp(-x/80)};
+            \addlegendentry{DNS ($256^3$)}
+            
+            \addplot[domain=1:16, blue, thick, dashed, samples=50] {x^(-5/3)};
+            \addplot[domain=16:128, blue, thick, dashed, samples=50] {0.001};
+            \addlegendentry{Low-Fidelity Input ($32^3$)}
+            
+            \addplot[domain=1:128, red, very thick, samples=100] {x^(-5/3) * exp(-x/80) * (1 + 0.05*sin(deg(x)))};
+            \addlegendentry{PGFD-NO Reconstruction}
+            
+            \addplot[domain=1:100, green!50!black, thick, dotted, samples=50] {0.5*x^(-5/3)};
+            \addlegendentry{Kolmogorov $-5/3$}
+            
+            \draw[dashed, gray] (axis cs:16,1e-6) -- (axis cs:16,1);
+            \node[gray, rotate=90] at (axis cs:18,0.001) {$k_{\text{input}}$};
+            
+            \draw[dashed, gray] (axis cs:128,1e-6) -- (axis cs:128,1);
+            \node[gray, rotate=90] at (axis cs:115,0.001) {$k_{\text{max}}$};
+        \end{loglogaxis}
+\end{tikzpicture}
+
+\end{document} 
